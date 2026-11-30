@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Install and use dosa skills in Codex and Claude Code." />
+    <title>dosa skills</title>
+    <style>
+      :root {
+        --ink: #20201e;
+        --soft: #54544f;
+        --paper: #f5fdfc;
+        --line: #c9c9c0;
+        --accent: #303ca7;
+        --masthead: #2c3692;
+        --white: #ffffff;
+        --sans:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font: 16px/1.45 var(--sans);
+      }
+      .wrap {
+        width: min(70rem, calc(100% - clamp(2rem, 9vw, 8rem)));
+        margin: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      code {
+        padding: 0.08rem 0.25rem;
+        border-radius: 0.2rem;
+        background: rgba(16, 42, 49, 0.08);
+        font: 0.9em var(--mono);
+      }
+      html { scroll-padding-top: 4.5rem; }
+      html[lang="en"] span[lang="zh"], html[lang="zh"] span[lang="en"] { display: none; }
+      .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+      .header-actions { display: flex; align-items: center; gap: 0.25rem; }
+      .languages { display: flex; gap: .25rem; }
+      .github-link,
+      .languages button {
+        display: grid;
+        place-items: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        font: 600 .85rem/1 var(--sans);
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+      }
+      .github-link svg {
+        width: 1.15rem;
+        height: 1.15rem;
+        fill: currentColor;
+      }
+      .languages button[aria-pressed="true"] { background: var(--white); color: var(--masthead); }
+      .github-link:focus-visible,
+      .languages button:focus-visible { outline: 2px solid #99c2ff; }
+      .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 0.5rem 0;
+        color: var(--white);
+        background: var(--masthead);
+      }
+      h1 {
+        margin-bottom: 0;
+        font: italic 700 clamp(1.9rem, 4vw, 2.9rem)/1 Georgia, serif;
+        letter-spacing: -0.07em;
+      }
+      main {
+        padding: 0.5rem 0 3rem;
+      }
+      .install {
+        display: inline-block;
+        max-width: 100%;
+        margin-top: 1rem;
+        padding: 0.35rem 0.55rem;
+        background: #e3e5fa;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .skill {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: 1rem clamp(2rem, 6vw, 6rem);
+        align-items: start;
+        padding: clamp(1.8rem, 4vw, 3rem) 0 clamp(1.8rem, 4vw, 3rem) clamp(3.2rem, 7vw, 6rem);
+        margin-top: 0.75rem;
+      }
+      .skill + .skill { border-top: 1px solid var(--ink); }
+      .skill:last-child { border-bottom: 1px solid var(--ink); }
+      .when {
+        font: 500 clamp(1.55rem, 2.9vw, 2.55rem)/1.16 Georgia, "PMingLiU", serif;
+        letter-spacing: -0.035em;
+        text-wrap: pretty;
+      }
+      .when b { display: none; }
+      .name {
+        margin: 0 0 0.65rem;
+        color: var(--accent);
+        font: 750 clamp(1.75rem, 3vw, 2.7rem)/1.12 var(--mono);
+        letter-spacing: -0.055em;
+        overflow-wrap: anywhere;
+      }
+      .name a {
+        color: inherit;
+        text-decoration-color: #9ba5dd;
+        text-decoration-thickness: 0.06em;
+        text-underline-offset: 0.12em;
+      }
+      .name a:hover,
+      .name a:focus-visible { text-decoration-color: currentColor; }
+      .skill-number {
+        position: absolute;
+        top: clamp(1.8rem, 4vw, 3rem);
+        left: 0;
+        display: grid;
+        place-items: center;
+        width: clamp(2.3rem, 4.5vw, 3.5rem);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #e3e5fa;
+        font: italic 500 1.7rem/1 Georgia, serif;
+      }
+      .what {
+        color: var(--soft);
+        font: 1rem/1.6 var(--sans);
+      }
+      .dependency {
+        margin: 0.45rem 0 0;
+        color: var(--soft);
+        font-size: 0.85rem;
+      }
+      .dependency a,
+      .close-trace a {
+        color: var(--accent);
+        text-underline-offset: 0.15em;
+      }
+      .tag {
+        display: inline-block;
+        margin-left: 0.35rem;
+        padding: 0.12rem 0.3rem;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        color: #b63816;
+        background: #fff0e9;
+        font: 0.58rem/1 var(--sans);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+      .close-trace {
+        margin: 0.75rem 0 0;
+        color: var(--soft);
+        font-size: 0.86rem;
+      }
+      .close-trace summary {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+        width: fit-content;
+        color: var(--accent);
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .close-trace summary::-webkit-details-marker {
+        display: none;
+      }
+      .close-trace summary::after {
+        content: "";
+        border-block: 0.3em solid transparent;
+        border-inline-start: 0.45em solid currentColor;
+      }
+      .close-trace[open] > summary::after {
+        transform: rotate(90deg);
+      }
+      .close-trace ol {
+        margin: 0.45rem 0 0 0.15rem;
+        padding: 0;
+        list-style: none;
+      }
+      .close-trace li {
+        position: relative;
+        padding: 0 0 0.5rem 1rem;
+      }
+      .close-trace li:last-child {
+        padding-bottom: 0;
+      }
+      .close-trace li::before,
+      .close-trace li:not(:last-child)::after {
+        position: absolute;
+        left: 0;
+        top: 0.72em;
+        content: "";
+      }
+      .close-trace li::before {
+        z-index: 1;
+        width: 0.35rem;
+        height: 0.35rem;
+        border-radius: 50%;
+        background: var(--accent);
+        transform: translate(-50%, -50%);
+      }
+      .close-trace li:not(:last-child)::after {
+        bottom: -0.72em;
+        border-left: 1px solid var(--line);
+      }
+      .close-trace .optional::before {
+        border: 1px solid var(--accent);
+        background: var(--paper);
+      }
+      .close-trace ol ol {
+        margin: 0.45rem 0 0;
+      }
+      .close-trace ol ol li {
+        padding-bottom: 0;
+      }
+      .close-trace b {
+        color: var(--ink);
+        font: 600 0.95em/1.2 var(--mono);
+      }
+      @media (max-width: 700px) {
+        .skill {
+          grid-template-columns: minmax(0, 1fr);
+          padding-left: 3rem;
+        }
+        .name {
+          font-size: clamp(1.35rem, 7vw, 1.75rem);
+        }
+      }
+      @media print {
+        .header-actions { display: none; }
+        .masthead { position: static; }
+        @page {
+          margin: 13mm;
+        }
+        body {
+          background: white;
+          font-size: 10.5pt;
+        }
+        .masthead {
+          color: var(--ink);
+          background: white;
+        }
+        main {
+          padding-top: 1.5rem;
+        }
+        .close-trace {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <h1>dosa skills</h1>
+        <div class="header-actions">
+          <a class="github-link" href="https://github.com/dosa1127/dosa-skills" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+            </svg>
+          </a>
+          <div class="languages" role="group" aria-label="Language / 語言">
+            <button type="button" lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
+            <button type="button" lang="zh" aria-label="ZH — 繁體中文" aria-pressed="false">ZH</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section aria-label="Skills">
+        <article class="skill" id="session-recap">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">1</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/session-recap/SKILL.md">session-recap</a></div>
+            <div class="when"><span lang="en"><b>Use when:</b> You’ve forgot what happened and don't want to scroll back</span><span lang="zh"><b>什麼時候用：</b>你忘了之前做過什麼，又不想往回翻對話。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">Get a short recap of what you asked for and why, what the agent did, and how it turned out. See what’s still waiting on you.</span><span lang="zh">快速回顧你要求了什麼、為什麼要做、助理做了什麼，以及結果如何。也能看出還有哪些事等你處理。</span></div>
+            <details class="close-trace">
+              <summary><span lang="en">Steps</span><span lang="zh">步驟</span></summary>
+              <ol>
+                <li><span lang="en">Group the conversation by what you asked for.</span><span lang="zh">按你的每項要求整理對話。</span></li>
+                <li><span lang="en">Check reported results against the Git log and project files.</span><span lang="zh">對照 Git 紀錄和專案檔案核實結果。</span></li>
+                <li><span lang="en">Summarize each outcome and flag surprises, open decisions, and next steps.</span><span lang="zh">整理各項結果，列出意外狀況、待決事項和下一步。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="skill" id="session-close">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">2</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/session-close/SKILL.md">session-close</a> <span class="tag"><span lang="en">wrapper</span><span lang="zh">組合技能</span></span></div>
+            <div class="when"><span lang="en"><b>Use when:</b> You want one command to update notes, clean up leftovers, and create hand off the work</span><span lang="zh"><b>什麼時候用：</b>你想用一個指令更新筆記、清理垃圾，並把工作交接出去。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">Save unfinished work in your project notes and recycle the files you approve. Get a short summary of what changed and a tested handoff note for your next chat.</span><span lang="zh">把未完成的工作寫進專案筆記，只回收你同意清理的檔案。最後會拿到變更摘要，以及一份經過測試、能交給下一個對話的交接筆記。</span></div>
+            <details class="close-trace">
+              <summary><span lang="en">Uses</span><span lang="zh">用到的技能</span></summary>
+              <ol>
+                <li>
+                  <span lang="en"><a href="#session-tidy"><b>session-tidy</b></a> records unfinished work in project notes.</span><span lang="zh"><a href="#session-tidy"><b>session-tidy</b></a> 把未完成的工作記進專案筆記。</span>
+                  <ol>
+                    <li><span lang="en"><a href="#refine-docs"><b>refine-docs</b></a> updates the notes changed in this session.</span><span lang="zh"><a href="#refine-docs"><b>refine-docs</b></a> 整理這次對話改過的筆記。</span></li>
+                  </ol>
+                </li>
+                <li><span lang="en"><a href="#cleanup-workspace"><b>cleanup-workspace</b></a> checks what can go and recycles approved files.</span><span lang="zh"><a href="#cleanup-workspace"><b>cleanup-workspace</b></a> 檢查哪些檔案可以清理，並回收已核准的項目。</span></li>
+                <li class="optional"><span lang="en">Runs the repo’s push-prep skill (such as <b>prepare-for-push</b>) if present. It pushes only if you ask.</span><span lang="zh">若專案有推送前準備技能（例如 <b>prepare-for-push</b>），就執行它。只有你要求才會推送。</span></li>
+                <li><span lang="en"><a href="#session-handoff"><b>session-handoff</b></a> checks whether a fresh agent can follow the note. The wrapper may commit the notes under your repo’s rules.</span><span lang="zh"><a href="#session-handoff"><b>session-handoff</b></a> 確認新助理看得懂交接筆記。依專案規則，這些筆記可能會提交到 Git。</span></li>
+                <li><span lang="en"><b>Returns</b> a summary and the path to the handoff note.</span><span lang="zh"><b>最後提供</b>變更摘要和交接筆記的路徑。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="skill" id="session-tidy">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">3</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/session-tidy/SKILL.md">session-tidy</a></div>
+            <div class="when"><span lang="en"><b>Use when:</b> You want to get your project notes and open tasks in order before you keep working</span><span lang="zh"><b>什麼時候用：</b>你想先整理好專案筆記和待辦事項，再繼續工作。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">Save what you learned, cross off resolved items, and record what’s still in progress. If your agent keeps memory across chats, it also fixes stale facts and merges duplicates.</span><span lang="zh">留下這次學到的事，劃掉已解決的項目，記下還在進行的工作。如果助理有跨對話記憶，也會修正過時資訊並合併重複紀錄。</span></div>
+            <p class="dependency"><span lang="en"><strong>Uses</strong> <a href="#refine-docs"><code>refine-docs</code></a> for changed notes and, when available, <code>consolidate-memory</code> for saved memory.</span><span lang="zh">使用 <a href="#refine-docs"><code>refine-docs</code></a> 整理改過的筆記。有 <code>consolidate-memory</code> 時也會用它整理記憶。</span></p>
+            <details class="close-trace">
+              <summary><span lang="en">Steps</span><span lang="zh">步驟</span></summary>
+              <ol>
+                <li><span lang="en">Record running jobs, uncommitted changes, and unanswered questions.</span><span lang="zh">記下執行中的工作、尚未提交的變更和待答問題。</span></li>
+                <li><span lang="en">Update the notes changed this session with useful findings. Clear items confirmed finished.</span><span lang="zh">把有用的發現補進這次改過的筆記，清掉確認完成的項目。</span></li>
+                <li><span lang="en">If memory persists across chats, back it up before correcting stale or duplicate entries.</span><span lang="zh">如果有跨對話記憶，先備份，再修正過時或重複的紀錄。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="skill" id="cleanup-workspace">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">4</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/cleanup-workspace/SKILL.md">cleanup-workspace</a></div>
+            <div class="when"><span lang="en"><b>Use when:</b> Old experiments and duplicate folders make it hard to find the work you want to keep</span><span lang="zh"><b>什麼時候用：</b>舊實驗和重複的資料夾太多，讓你找不到真正想留的成果。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">Start with a scan. You get a list of what to keep, what looks safe to recycle, and what still needs a closer look. If you ask for cleanup, only the items you approve go to recoverable trash.</span><span lang="zh">先掃描，列出該留的、可回收的，以及需要再確認的項目。若要清理，只有你同意的項目會移到可還原的垃圾桶。</span></div>
+            <p class="dependency"><span lang="en">Uses <code>dima</code>’s rules only in Dima projects.</span><span lang="zh">只有使用 Dima 的專案才會採用 <code>dima</code> 的規則。</span></p>
+            <details class="close-trace">
+              <summary><span lang="en">Steps</span><span lang="zh">步驟</span></summary>
+              <ol>
+                <li><span lang="en">Inventory the workspace and identify what still depends on each candidate. A scan ends here.</span><span lang="zh">盤點工作區，查出還有哪些東西用到每個候選項目。只要求掃描就到這裡。</span></li>
+                <li><span lang="en">Check the files you’ll keep. Get a second reviewer to check the cleanup list.</span><span lang="zh">核對要保留的檔案，再請另一位審閱者檢查清理清單。</span></li>
+                <li><span lang="en">Recycle only approved items, then verify the kept files and the recovery path.</span><span lang="zh">只回收已核准的項目，再確認保留的檔案完好、回收的項目可以還原。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="skill" id="session-handoff">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">5</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/session-handoff/SKILL.md">session-handoff</a></div>
+            <div class="when"><span lang="en"><b>Use when:</b> The session has gotten too long, and it’s time to pick up the work in a fresh session</span><span lang="zh"><b>什麼時候用：</b>這段對話太長了，是時候換個新對話接著做。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">See whether it’s worth switching now. If it is, get a prompt to paste into the new chat. A fresh agent tests it by naming its next 3 steps using only the prompt and its links.</span><span lang="zh">先判斷現在適不適合換對話。如果適合，就寫一段可以直接貼到新對話的提示詞。另一個助理只看提示詞和裡面的連結，試著說出接下來的 3 個步驟。</span></div>
+            <details class="close-trace">
+              <summary><span lang="en">Steps</span><span lang="zh">步驟</span></summary>
+              <ol>
+                <li><span lang="en">Decide what’s worth finishing before switching chats.</span><span lang="zh">判斷哪些事值得在換對話前先做完。</span></li>
+                <li><span lang="en">Write a kickoff with your decisions, verified progress, and open work.</span><span lang="zh">把你的決定、已確認的進度和未完成的工作寫成交接提示詞。</span></li>
+                <li><span lang="en">Give a fresh agent only the kickoff and its links. Use its next 3 actions and questions to fix gaps.</span><span lang="zh">讓新助理只看提示詞和連結。根據它列出的 3 個行動和疑問補齊缺漏。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="skill" id="refine-docs">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">6</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/refine-docs/SKILL.md">refine-docs</a></div>
+            <div class="when"><span lang="en"><b>Use when:</b> You keep adding rules to a prompt or guide and the important instructions are getting lost</span><span lang="zh"><b>什麼時候用：</b>你不斷在提示詞或指南裡加規則，重要指示反而被埋沒了。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">Cut stale steps and repeated advice while keeping the examples and exceptions that prevent mistakes. Ask for a review first if you want to see the suggested edits.</span><span lang="zh">刪掉過時步驟和重複建議，保留能避免出錯的例子與例外。想先看修改建議，可以先請助理審閱。</span></div>
+            <p class="dependency"><span lang="en">When editing a skill, it reads <code>skill-creator</code> if available.</span><span lang="zh">修改技能時，如果有 <code>skill-creator</code>，會先讀它的指引。</span></p>
+            <details class="close-trace">
+              <summary><span lang="en">Steps</span><span lang="zh">步驟</span></summary>
+              <ol>
+                <li><span lang="en">Identify the rules, exceptions, and examples the reader still needs.</span><span lang="zh">找出讀者仍需要的規則、例外和例子。</span></li>
+                <li><span lang="en">Review suggests fixes. Editing applies them.</span><span lang="zh">要求審閱時只列建議；要求修改時才動手。</span></li>
+                <li><span lang="en">Compare the revision with the original to catch lost requirements or broken references.</span><span lang="zh">對照原稿，檢查有沒有漏掉要求或弄壞引用。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="skill" id="refine-context">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">7</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/refine-context/SKILL.md">refine-context</a></div>
+            <div class="when"><span lang="en"><b>Use when:</b> You wrote shitty prose and need it refined</span><span lang="zh"><b>什麼時候用：</b>你寫了一段很爛的文字，想把它改好。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">Put decisions like “export only filtered rows” into the brief in your own voice. The next reader can see what you agreed on, why, and what’s still open.</span><span lang="zh">用你的語氣，把「只匯出篩選後的資料列」這類決定補進說明。下一個人讀了就知道決定了什麼、為什麼，以及哪些事還沒定案。</span></div>
+            <details class="close-trace">
+              <summary><span lang="en">Steps</span><span lang="zh">步驟</span></summary>
+              <ol>
+                <li><span lang="en">Read the draft alongside the discussion or source material.</span><span lang="zh">把草稿和相關討論或原始資料一起讀過。</span></li>
+                <li><span lang="en">Fold missing decisions and reasons into the passages they affect.</span><span lang="zh">把漏寫的決定和理由補到相關段落。</span></li>
+                <li><span lang="en">Check that the rewrite keeps your voice and leaves undecided questions open.</span><span lang="zh">檢查改寫有沒有保留你的語氣，也確認待決事項仍然是待決事項。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="skill" id="review-by-intent">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">8</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/review-by-intent/SKILL.md">review-by-intent</a></div>
+            <div class="when"><span lang="en"><b>Use when:</b> You want to check your intent was followed</span><span lang="zh"><b>什麼時候用：</b>你想確認做出來的東西有照你的意思走。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">Compare it with your original request and any decisions you made along the way. See what’s covered, what’s missing, and how to check anything still in doubt.</span><span lang="zh">把成果和你原本的要求、後來的決定逐項比對。看清楚哪些已做到、哪些遺漏，以及還有疑問的地方該怎麼驗證。</span></div>
+            <details class="close-trace">
+              <summary><span lang="en">Steps</span><span lang="zh">步驟</span></summary>
+              <ol>
+                <li><span lang="en">Start with your request and later decisions. If this agent shaped the work, use a fresh reviewer.</span><span lang="zh">先整理你的要求和後續決定。如果目前的助理參與過這項工作，就交給另一個助理審閱。</span></li>
+                <li><span lang="en">Check the work for evidence that it meets each requirement.</span><span lang="zh">逐項找證據，確認成果是否符合要求。</span></li>
+                <li><span lang="en">Report gaps, what still needs proof, and the simplest check that would settle it.</span><span lang="zh">列出落差、還缺的證據，以及最簡單的驗證方式。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+
+        <article class="skill" id="rewrite-git-history">
+          <div class="skill-intro">
+            <div class="name"><span class="skill-number">9</span> <a href="https://github.com/dosa1127/ai-skills/blob/main/skills/rewrite-git-history/SKILL.md">rewrite-git-history</a></div>
+            <div class="when"><span lang="en"><b>Use when:</b> A branch has too many tiny commits</span><span lang="zh"><b>什麼時候用：</b>分支上有太多零碎的 commit。</span></div>
+          </div>
+          <div class="skill-body">
+            <div class="what"><span lang="en">Preview which commits belong together, like a fix and its tests. After you approve, the agent backs up your branch, tests the rewrite in a copy, then applies it to your local branch and gives you undo steps. It pushes only if you ask.</span><span lang="zh">先預覽哪些 commit 適合合併，例如修正和對應的測試。你同意後，助理會備份分支、在副本驗證，再套用到本機分支並提供還原步驟。只有你要求才會推送。</span></div>
+            <details class="close-trace">
+              <summary><span lang="en">Steps</span><span lang="zh">步驟</span></summary>
+              <ol>
+                <li><span lang="en">Preview the commit order, messages, and groups. A plan-only request ends here.</span><span lang="zh">預覽 commit 的順序、訊息和分組。只要求規劃就到這裡。</span></li>
+                <li><span lang="en">After approval, back up the original history, test the restore, and build the rewrite in a separate copy.</span><span lang="zh">取得同意後備份原始歷史，測試能否還原，再到另一份副本重整。</span></li>
+                <li><span lang="en">Check the result before updating the approved local branches. Return the commit map and undo steps.</span><span lang="zh">檢查結果後才更新已核准的本機分支，並提供新舊 commit 對照表和還原步驟。</span></li>
+              </ol>
+            </details>
+          </div>
+        </article>
+      </section>
+      <code class="install">npx skills add dosa1127/dosa-skills --skill "*" --agent codex claude-code --copy</code>
+    </main>
+    <script>
+      const buttons = document.querySelectorAll(".languages button");
+
+      function setLanguage(language) {
+        document.documentElement.lang = language;
+        document.querySelector("main section").setAttribute("aria-label", language === "en" ? "Skills" : "技能");
+        for (const button of buttons) button.setAttribute("aria-pressed", String(button.lang === language));
+      }
+      const url = new URL(location.href);
+      setLanguage(url.searchParams.get("lang")?.split("-")[0] === "zh" ? "zh" : "en");
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          setLanguage(button.lang);
+          const current = new URL(location.href);
+          current.searchParams.set("lang", button.lang);
+          try { history.replaceState(null, "", current); } catch {}
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refine Context"
+  short_description: "Refine briefs and notes into concise, faithful context"
+  default_prompt: "Use $refine-context to make this text concise and clear while preserving my intent and voice."

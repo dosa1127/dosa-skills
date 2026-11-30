@@ -1,0 +1,6 @@
+interface:
+  display_name: "Session Close"
+  short_description: "Tidy the session, clean up, and hand off to a fresh agent"
+  default_prompt: "Use $session-close to tidy the session, clean the workspace, prepare history where applicable, and hand off."
+policy:
+  allow_implicit_invocation: false

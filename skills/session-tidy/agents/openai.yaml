@@ -1,0 +1,6 @@
+interface:
+  display_name: "Session Tidy"
+  short_description: "Record in-flight work and tidy session notes and memory"
+  default_prompt: "Use $session-tidy to record open work and tidy this session's notes and memory."
+policy:
+  allow_implicit_invocation: false

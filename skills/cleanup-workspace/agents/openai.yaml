@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cleanup Workspace"
+  short_description: "Consolidate project knowledge and safely prune clutter"
+  default_prompt: "Use $cleanup-workspace to inventory and clean up this workspace while preserving useful knowledge and distinct deliverables."

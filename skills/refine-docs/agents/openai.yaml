@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refine Docs"
+  short_description: "Clarify and condense documentation without losing meaning"
+  default_prompt: "Use $refine-docs to refine this document for clarity, correctness and concise wording."

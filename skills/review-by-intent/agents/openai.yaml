@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review by Intent"
+  short_description: "Review plans, code, and harness docs against user intent"
+  default_prompt: "Use $review-by-intent to check this work against my explicit vision, requirements, and accepted decisions."
+policy:
+  allow_implicit_invocation: true

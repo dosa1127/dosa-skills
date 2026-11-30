@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="180" viewBox="0 0 350 180" role="img" aria-labelledby="title desc">
+  <title id="title">Steps inside session-close</title>
+  <desc id="desc">The session-close wrapper runs session-tidy, which uses refine-docs on changed notes. It then runs cleanup-workspace, the repo’s push-prep skill if available, and session-handoff. You get a summary and the path to the handoff note.</desc>
+  <style>
+    .rail { stroke: #c3d1e3; stroke-width: 1.5; fill: none; }
+    .optional-rail { stroke: #93a9c5; stroke-width: 1.5; stroke-dasharray: 3 3; fill: none; }
+    .point { fill: #315aba; }
+    .optional-point { fill: #fff; stroke: #315aba; stroke-width: 1.75; }
+    .name { fill: #315aba; font: 600 14px/1.25 "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+    .detail { fill: #475467; font: 15px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .rail { stroke: #425574; }
+      .optional-rail { stroke: #7084a3; }
+      .point { fill: #8eaeff; }
+      .optional-point { fill: #0d1117; stroke: #8eaeff; }
+      .name { fill: #8eaeff; }
+      .detail { fill: #d0d9e8; }
+    }
+  </style>
+
+  <path class="rail" d="M8 13v152 M8 13h12v28h13" />
+  <path class="optional-rail" d="M8 103h13" />
+
+  <circle class="point" cx="8" cy="13" r="3" />
+  <circle class="point" cx="33" cy="41" r="2.5" />
+  <circle class="point" cx="8" cy="72" r="3" />
+  <circle class="optional-point" cx="21" cy="103" r="3.5" />
+  <circle class="point" cx="8" cy="134" r="3" />
+  <circle class="point" cx="8" cy="165" r="3" />
+
+  <text x="22" y="18"><tspan class="name">session-tidy</tspan><tspan class="detail"> · record unfinished work</tspan></text>
+  <text x="44" y="46"><tspan class="name">refine-docs</tspan><tspan class="detail"> · edit session notes</tspan></text>
+  <text x="22" y="77"><tspan class="name">cleanup-workspace</tspan><tspan class="detail"> · recycle approved files</tspan></text>
+  <text x="34" y="108"><tspan class="name">repo push prep</tspan><tspan class="detail"> · check history if available</tspan></text>
+  <text x="22" y="139"><tspan class="name">session-handoff</tspan><tspan class="detail"> · test the handoff note</tspan></text>
+  <text x="22" y="170"><tspan class="name">output</tspan><tspan class="detail"> · summary and path to the note</tspan></text>
+</svg>
