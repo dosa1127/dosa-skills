@@ -1,0 +1,46 @@
+# Ignore local/env secrets
+.env
+.env.*
+!.env.example
+
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+.coverage
+coverage/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.serena/
+.agents/skills
+.agents/skills-lock.json
+
+# Creative workspace tools and local settings
+script/.agents/skills
+script/.kilocode/skills
+script/.roo/skills
+.antigravitycli
+.claude/settings.local.json
+.serena
+.agents/rules/antigravity-rtk-rules.md
+skills/craft-novel-workspace/
