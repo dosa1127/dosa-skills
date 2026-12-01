@@ -132,5 +132,19 @@
       </details>
     </td>
   </tr>
+  <tr>
+    <th align="left" valign="top" scope="row">⑩&nbsp;<a href="skills/work-report2/SKILL.md"><code>work-report2</code></a></th>
+    <td><strong>Use when:</strong> You want to turn a stretch of project work into a research log.<br>
+      Find work worth recording, explain the decisions or experiments behind it, and use technical figures to show how it works.
+      <details>
+        <summary><strong>Steps</strong></summary>
+        <ol>
+          <li>Review 2 broad topics and 2 focused engineering stories, each backed by evidence.</li>
+          <li>Pick the topics and set the length. The default is 500 words per topic.</li>
+          <li>Get a standalone write-up and technical figures where they help explain the work.</li>
+        </ol>
+      </details>
+    </td>
+  </tr>
   </tbody>
 </table>
