@@ -5,7 +5,7 @@ description: Recap the session by the user's requests, with goals, results, surp
 
 # Session recap
 
-Assume the reader forgot the session. Write plainly from the user's side.
+Assume the reader forgot the session. Write plainly from the user's side. Name changes by what the user sees or hears, not by internal labels or code names. If a term is unavoidable, explain it in a few plain words.
 
 Cover the whole session, including work before any context summary. If the summary is thin, read the transcript. Check repo facts against the Git log and files rather than relying on memory. Call work merged, live or passing only with direct evidence of that result.
 

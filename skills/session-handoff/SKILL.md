@@ -1,7 +1,6 @@
 ---
 name: session-handoff
 description: Decide whether a fresh agent should take over. If so, write and test its kickoff prompt.
-disable-model-invocation: true
 ---
 
 Should a fresh agent take over?

@@ -1,7 +1,6 @@
 ---
 name: session-close
 description: Tidy session notes, clean the workspace, prepare Git history when needed, and hand off to a fresh agent.
-disable-model-invocation: true
 ---
 
 Run these steps in order. Carry approvals forward.

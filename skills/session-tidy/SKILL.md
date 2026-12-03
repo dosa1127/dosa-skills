@@ -1,7 +1,6 @@
 ---
 name: session-tidy
 description: Record in-flight work, refine session notes, and consolidate memory so work can continue.
-disable-model-invocation: true
 ---
 
 Run these steps in order. Skip empty steps and unavailable skills. Carry approvals forward.
