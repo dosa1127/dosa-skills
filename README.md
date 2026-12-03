@@ -135,7 +135,7 @@
   <tr>
     <th align="left" valign="top" scope="row">⑩&nbsp;<a href="skills/work-report2/SKILL.md"><code>work-report2</code></a></th>
     <td><strong>Use when:</strong> You want to turn a stretch of project work into a research log.<br>
-      Find work worth recording, explain the decisions or experiments behind it, and use technical figures to show how it works.
+      Use on Git coding repositories. Find work worth recording, explain the decisions or experiments behind it, and use technical figures to show how it works.
       <details>
         <summary><strong>Steps</strong></summary>
         <ol>
