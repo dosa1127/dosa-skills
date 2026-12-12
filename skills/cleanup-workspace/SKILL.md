@@ -37,6 +37,7 @@ Before each batch:
 
 - Check exact targets, kept counterparts and ownership. Check what uses every path, including app or Git records and relevant link targets, even when Git is clean or text search finds nothing. Compare full bytes and relevant metadata for suspected duplicates. Never open restricted material such as blind eval cases. Inventory it by name, size and hash only.
 - Separate generated media from disposable decoding or export derivatives. Check shared stores and hardlinks. Use app lifecycle tools for managed worktrees.
+- Before moving a worktree, detach it from the chat and stop session processes holding it. Give an otherwise unreferenced detached tip a ref before unregistering.
 - Inventory Git worktrees and their uncommitted changes, branches, backup refs and stashes. Back up the branch tip before `prepare-for-push`, squashing or reordering commits. A private-tip amend can skip this backup.
 - Keep the newest 2 backup refs per branch by the dates of the commits they point to. Always keep the newest backup made before a history rewrite, even if it falls outside those 2. Other refs are candidates only when a kept ref contains their commits and no doc or skill marks them to keep. Record each ref's name and hash before removing it. An uncontained ref needs explicit inventory approval. Never discard uncommitted work. Report it.
 - Record paths, hashes and reasons. Get independent review.
