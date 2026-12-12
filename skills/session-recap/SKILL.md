@@ -23,7 +23,7 @@ A failed or rejected request still gets an entry with its verdict. Drop chatter.
 
 **【Pending】**: build from the session, memory notes, backlog or roadmap such as a "Waiting on you" list, and trials or review index such as "Open for the owner". Keep every open item. Omit empty groups and number the items in each group:
 - **🏃 Running:** work in progress and what happens when it finishes.
-- **⏳ Needs your decision:** ask each decision as a question. Give the options and your pick. Include only decisions that move the user's goals forward. A test or helper's side question belongs here only if it blocks a goal. Usually skip app settings and small choices the user hasn't had time to try, such as who else gets a feature or how often it runs. Raise at most one occasionally.
+- **⏳ Needs your decision:** include only decisions that move the user's goals forward. Check earlier user decisions before raising a question. State what the workflow does today and any limits that affect the options. Use 1 concrete example to show what the user would see under each option. Ask the question and give your pick. A test or helper's side question belongs here only if it blocks a goal. Usually skip app settings and small choices the user hasn't had time to try, such as who else gets a feature or how often it runs. Raise at most one occasionally.
 - **👀 Needs your attention:** things to watch, listen to, test or clear, with paths.
 - **🎯 Next:** current stage and remaining steps, then future roadmap stages, 1 line each. Name each state briefly. Do not repeat other items.
 
