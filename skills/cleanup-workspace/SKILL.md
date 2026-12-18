@@ -11,7 +11,7 @@ Look for test-run leftovers, redundant reports, handoffs and transcripts, obsole
 
 ## Scope and context
 
-Start with the requested scope, or the current repo if none is given. Read local instructions, relevant project notes and earlier cleanup records. Carry unresolved holds forward, but reinventory before proposing another batch. Inspect new and unclassified material.
+Start with the requested scope, or the current repo if none is given. Include hidden, ignored and non-repo paths in inventories and citation checks. Read local instructions, relevant project notes and earlier cleanup records. Carry unresolved holds forward, but reinventory before proposing another batch. Inspect new and unclassified material.
 
 For a Codex worktree scan, inspect `~/.codex/worktrees` and `~/.codex/worktrees-archive`. Leave chats, settings and secrets alone. Compare folders on disk with each owning repo's `git worktree list --porcelain`. Before proposing cleanup, inspect folders Git does not list for leftover files and name markers.
 
@@ -32,7 +32,7 @@ A correction can share a listing with its original. Retain both if the earlier r
 
 ## Review and cleanup
 
-First deliver a fresh grouped inventory and changes since the last audit. Include safe cleanup candidates, protected items, unresolved cases and coverage gaps. For every group, give 1 or 2 example paths and why it belongs. List read-restricted exclusions directly. Keep it fast. Get each top-level folder's size and count in 1 native pass, such as `robocopy <dir> NUL /L /S /BYTES /NJH /NFL /NDL`. Check citations with 1 search over every candidate name, such as `rg -F -w -l -f names.txt`.
+First deliver a fresh grouped inventory and changes since the last audit. Include safe cleanup candidates, protected items, unresolved cases and coverage gaps. For every group, give 1 or 2 example paths and why it belongs. List read-restricted exclusions directly. Keep it fast. Get each top-level folder's size and count in 1 native pass, such as `robocopy <dir> NUL /L /S /BYTES /NJH /NFL /NDL`. Search all candidate names together. Pass permitted files explicitly to `rg -F -w -l -f names.txt`.
 
 Before each batch, separate reproducible scratch from changes to deliverables. Offer them as independent decisions.
 
