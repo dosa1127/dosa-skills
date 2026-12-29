@@ -11,13 +11,15 @@ Cover the whole session, including work before any context summary. If the summa
 
 ## Format
 
-**【Tasks】**: 1 entry per user request, named in their words and numbered 1, 2, 3. Put 1 status icon after each title, with no text: ✅ done, 🏃 running, ❌ failed or rejected, ⏳ needs the user's decision, 👀 needs the user's attention. Start with the main ask, then order by user importance. Leave out upkeep they did not ask for, such as merges, restarts, cleanup or worktree removal. Mention it under Might surprise you only if it changed something they would notice. For each:
+**【Tasks】** Give each distinct user request 1 numbered entry in the user's words. Combine similar housekeeping requests across turns into 1 entry. For example, group splitting commits, pushing and tagging a release and a later hotfix, and investigating release delays. Keep the product changes separate and give each release's result in the grouped entry.
+
+Put 1 status icon after each title, with no text: ✅ done, 🏃 running, ❌ failed or rejected, ⏳ needs the user's decision, 👀 needs the user's attention. Start with the main ask, then order by user importance. Leave out upkeep they did not ask for, such as merges, restarts, cleanup or worktree removal. Mention it under Might surprise you only if it changed something they would notice. For each:
 - **TLDR:** 1 line on what the user wanted and why.
 - **Before:** starting situation or problem.
 - **Done:** main actions, briefly.
 - **Result:** current state, numbers where available (scores, timings, test counts, sizes), commits or branches, and file locations. Put to-dos only in Pending.
 
-A failed or rejected request still gets an entry with its verdict. Drop chatter.
+State every failed or rejected request's verdict, including within grouped entries. Drop chatter.
 
 **【Might surprise you】**: number facts the user may not expect, such as side effects, moved files, regressions, default decisions or unasked work. Omit this if empty. Put related questions and to-dos only in Pending.
 
